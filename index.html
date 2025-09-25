@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway - RIIWWXZ STORE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(13, 71, 161, 0.85), rgba(21, 101, 192, 0.9)), 
+                        url('https://img1.pixhost.to/images/8942/643980074_zion.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(13, 71, 161, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 1s ease;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to right, #ffffff, #bbdefb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .payment-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.8s ease;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .payment-icon {
+            font-size: 2.2rem;
+            margin-right: 15px;
+            width: 50px;
+            text-align: center;
+        }
+
+        .payment-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .payment-details {
+            margin-top: 10px;
+        }
+
+        .payment-number {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .payment-name {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            padding: 5px 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+        }
+
+        .qris-section, .contact-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            animation: slideUp 0.8s ease 0.2s both;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+        }
+
+        .qris-image {
+            max-width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #0088cc, #00a3ff);
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.4);
+        }
+
+        .contact-btn:hover {
+            background: linear-gradient(45deg, #0077b3, #0088cc);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            animation: fadeIn 1s ease 0.4s both;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .payment-card {
+                padding: 20px;
+            }
+            
+            .payment-number {
+                font-size: 1.1rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .copy-btn {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RIIWWXZ STORE</h1>
+            <p>Pilih metode pembayaran yang tersedia</p>
+        </header>
+
+        <div class="payment-options">
+            <!-- DANA -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon" style="color: #00a3ff;">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="payment-title">DANA</div>
+                </div>
+                <div class="payment-details">
+                    <div class="payment-number">
+                        <span>083897762065</span>
+                        <button class="copy-btn" data-number="083897762065">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                    </div>
+                    <div class="payment-name">DORI S****L HU***I</div>
+                </div>
+            </div>
+
+            <!-- OVO -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon" style="color: #4c2a86;">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="payment-title">OVO</div>
+                </div>
+                <div class="payment-details">
+                    <div class="payment-number">
+                        <span>083841201044</span>
+                        <button class="copy-btn" data-number="083841201044">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                    </div>
+                    <div class="payment-name">RIIWWXZ STORE</div>
+                </div>
+            </div>
+
+            <!-- GOPAY -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon" style="color: #00a64f;">
+                        <i class="fab fa-google-wallet"></i>
+                    </div>
+                    <div class="payment-title">GOPAY</div>
+                </div>
+                <div class="payment-details">
+                    <div class="payment-number">
+                        <span>082128399932</span>
+                        <button class="copy-btn" data-number="082128399932">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                    </div>
+                    <div class="payment-name">DORI S****L HU***I</div>
+                </div>
+            </div>
+
+            <!-- SEA BANK -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon" style="color: #0d47a1;">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="payment-title">SEA BANK</div>
+                </div>
+                <div class="payment-details">
+                    <div class="payment-number">
+                        <span>901068812599</span>
+                        <button class="copy-btn" data-number="901068812599">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                    </div>
+                    <div class="payment-name">DORI S****L HU***I</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QRIS Section -->
+        <div class="qris-section">
+            <div class="section-title">
+                <i class="fas fa-qrcode"></i> QRIS All Payment
+            </div>
+            <img src="https://img1.pixhost.to/images/8945/644003106_zion.jpg" alt="QRIS Payment" class="qris-image">
+            <p>Scan QR Code di atas untuk pembayaran melalui berbagai metode</p>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <div class="section-title">
+                <i class="fab fa-telegram"></i> Saluran Bantuan
+            </div>
+            <p>Jika mengalami kendala dalam pembayaran, hubungi kami melalui Telegram</p>
+            <a href="https://t.me/Riiwwzx_Reall" target="_blank" class="contact-btn">
+                <i class="fab fa-telegram"></i> Hubungi via Telegram
+            </a>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 RIIWWXZ STORE. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        Nomor berhasil disalin!
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin nomor ke clipboard
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const number = this.getAttribute('data-number');
+                navigator.clipboard.writeText(number).then(() => {
+                    showNotification();
+                });
+            });
+        });
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
